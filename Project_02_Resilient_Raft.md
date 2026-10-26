@@ -5,6 +5,8 @@
 **Due:** April 4, 2027  
 **Value:** 100 points
 
+**Starter repository:** [Open the Spring 2027 starter](https://github.com/cwillpinto/cs411-spring2027-project02-resilient-raft)
+
 ## Purpose
 
 Complete a bounded, deterministic three-node Raft model and its replicated key-value store. A client command may return success only after durable majority replication, and committed state must survive leader crash, restart, and a temporary partition. The supplied cluster models RPC-style vote and AppendEntries calls with disconnectable links; it does not require socket networking.
