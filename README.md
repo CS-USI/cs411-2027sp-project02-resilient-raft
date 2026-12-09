@@ -1,6 +1,6 @@
 # CS411 Spring 2027 · Project 2: Resilient Raft
 
-Starter template: https://github.com/cwillpinto/cs411-spring2027-project02-resilient-raft
+Starter template: https://github.com/CS-USI/cs411-2027sp-project02-resilient-raft
 
 Read the included handout. This one-week project uses a **bounded, deterministic three-node Raft model**. The supplied cluster simulates RPC-style vote and AppendEntries calls with disconnectable links, and persists each node to disk. Complete the TODOs in `raft/election.go` and `raft/replication.go`; preserve the public API.
 
@@ -21,7 +21,7 @@ If Blackboard links a template repository, choose **Use this template**, create 
 For a direct clone, first create an empty repository under your account. Replace the placeholders below with the starter link supplied in Blackboard and your own empty repository URL:
 
 ```sh
-git clone https://github.com/cwillpinto/cs411-spring2027-project02-resilient-raft
+git clone https://github.com/CS-USI/cs411-2027sp-project02-resilient-raft
 cd <cloned-directory>
 git remote rename origin upstream
 git remote add origin <your-empty-repository-url>
