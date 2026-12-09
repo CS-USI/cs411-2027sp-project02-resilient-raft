@@ -9,7 +9,7 @@
 
 ## Purpose
 
-Complete a bounded, deterministic three-node Raft model and its replicated key-value store. A client command may return success only after durable majority replication, and committed state must survive leader crash, restart, and a temporary partition. The supplied cluster models RPC-style vote and AppendEntries calls with disconnectable links; it does not require socket networking.
+Complete a bounded, deterministic three-node Raft model and its replicated key-value store. A client command may return success only after durable majority replication, and committed state must survive leader crash, restart, and a temporary partition. The included cluster models RPC-style vote and AppendEntries calls with disconnectable links; it does not require socket networking.
 
 ## Learning objectives
 
@@ -20,14 +20,14 @@ Complete a bounded, deterministic three-node Raft model and its replicated key-v
 ## Before you begin
 
 1. Review the Week 12 slide deck and assigned VoiceThread or reading.
-2. Create your own repository from the Spring 2027 template linked in Blackboard. It includes the cluster harness, file persister, key-value state machine, public tests, and TODOs in `raft/election.go` and `raft/replication.go`.
+2. Create your own repository from the Spring 2027 template linked in Blackboard. It includes the cluster test script, file persister, key-value state machine, public tests, and TODOs in `raft/election.go` and `raft/replication.go`.
 3. Run `go test ./...` before editing and save the initial election/replication failures in `Project2_Failure_Transcript.txt`.
 
 ## Milestone A Healthy cluster (20 points)
 
 Establish the reference path.
 
-- Run the supplied three-node cluster harness. Trace the modeled `RequestVote` calls, candidate self-vote, majority decision, and first `AppendEntries` calls.
+- Run the included three-node cluster test script. Trace the modeled `RequestVote` calls, candidate self-vote, majority decision, and first `AppendEntries` calls.
 - In `Project2_Architecture.md` or PDF, draw nodes, per-node durable JSON state, simulated RPC boundaries, and the key-value apply path. Mark where persistence must finish before a successful reply.
 - Commit `put(k,v1)` and read it from the leader and a follower. State the log length, commit index, and applied value at each step.
 
@@ -37,7 +37,7 @@ Implement the safety path.
 
 - Complete `RequestVote`: reject stale terms and candidates with a shorter log, grant at most one candidate per term, and persist term/vote before returning success.
 - Complete `AppendEntries`: check the previous index/term, replace a conflicting **uncommitted** suffix, persist the accepted log before success, and advance the commit index only within the local log.
-- Apply only committed entries to the supplied key-value state machine. The supplied persister uses per-node JSON files and replacement via rename; verify that reopening a node reconstructs committed state.
+- Apply only committed entries to the included key-value state machine. The included persister uses per-node JSON files and replacement via rename; verify that reopening a node reconstructs committed state.
 
 ## Milestone C Failure campaign (35 points)
 
